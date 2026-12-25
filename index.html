@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOMEZON — Mebel mağazası</title>
+<style>
+:root{--orange:#ff6a2a;--ink:#17202b;--muted:#697586;--line:#edf0f3;--bg:#f7f8fa}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:22px}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}.logo span{color:var(--orange)}
+.search{flex:1;display:flex;background:#f4f5f7;border-radius:12px;padding:0 14px}.search input{width:100%;border:0;background:transparent;padding:13px;outline:0;font-size:15px}
+.cartbtn,.primary{border:0;border-radius:11px;background:var(--orange);color:white;font-weight:750;padding:13px 18px;cursor:pointer}
+.hero{max-width:1180px;margin:24px auto;padding:0 22px}.banner{border-radius:22px;padding:48px;background:linear-gradient(110deg,#fff0e8,#fff8f2 55%,#ffe0cf);display:flex;justify-content:space-between;align-items:center;min-height:245px;overflow:hidden}
+.banner h1{font-size:clamp(32px,5vw,54px);line-height:1.04;margin:0 0 12px;letter-spacing:-2px}.banner p{color:#6d5c54;font-size:17px;margin:0 0 22px}.banner .art{font-size:105px;filter:drop-shadow(0 12px 12px #c77b4c44)}
+.wrap{max-width:1180px;margin:30px auto;padding:0 22px}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}.sectionhead h2{margin:0;font-size:25px;letter-spacing:-.7px}
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 28px}.cat{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;cursor:pointer;color:#46515e}.cat.active{background:#fff0e8;border-color:#ffc6aa;color:#c94b16;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.product{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white;transition:.2s}.product:hover{transform:translateY(-3px);box-shadow:0 12px 28px #1b28350d}
+.photo{height:185px;display:grid;place-items:center;font-size:65px;background:linear-gradient(135deg,#f4f5f7,#fff0e8)}.info{padding:15px}.tag{font-size:11px;color:#c94b16;background:#fff0e8;border-radius:6px;padding:5px 8px;font-weight:700}.info h3{font-size:15px;min-height:38px;margin:12px 0 7px}.price{font-size:20px;font-weight:850}.old{font-size:12px;color:#9aa3ad;text-decoration:line-through;margin-left:7px}.add{width:100%;margin-top:12px;background:#17202b;color:white;border:0;border-radius:9px;padding:11px;cursor:pointer;font-weight:700}
+.note{background:#f7f8fa;border:1px solid var(--line);padding:16px;border-radius:12px;color:#697586;font-size:13px;line-height:1.55;margin:28px 0}
+footer{background:#17202b;color:#dce2e8;padding:35px 22px;margin-top:50px}.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot small{color:#9ba7b4}
+.drawerbg{position:fixed;inset:0;background:#10182066;z-index:10;display:none}.drawer{position:absolute;right:0;top:0;height:100%;width:min(430px,100%);background:white;padding:22px;overflow:auto}.drawerhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#f1f2f4;border-radius:8px;padding:9px;cursor:pointer}.cartline{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:14px 0}.qty button{border:1px solid var(--line);background:white;border-radius:6px;padding:4px 9px;cursor:pointer}.total{font-size:22px;font-weight:850;display:flex;justify-content:space-between;margin:20px 0}.checkout{width:100%}.empty{color:var(--muted);padding:35px 0;text-align:center}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.banner{padding:30px}.banner .art{font-size:70px}}
+@media(max-width:520px){.top{gap:10px;padding:12px}.logo{font-size:22px}.cartbtn{padding:11px}.banner{min-height:210px}.banner .art{font-size:48px}.grid{gap:10px}.photo{height:135px}.info{padding:11px}.info h3{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">HOME<span>ZON</span></div><div class="search"><span style="align-self:center">⌕</span><input id="search" placeholder="Mebel axtar..."></div><button class="cartbtn" onclick="openCart()">Səbət <span id="count">0</span></button></div></header>
+<section class="hero"><div class="banner"><div><div class="tag">MEBEL DÜNYASINA XOŞ GƏLMISINIZ</div><h1>Alış-verişin<br>yeni ünvanı.</h1><p>Eviniz üçün rahatlıq və zövq bir ünvanda.</p><button class="primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Mebellərə bax</button></div><div class="art">🛍️</div></div></section>
+<main class="wrap" id="products"><div class="sectionhead"><h2>Mebel kolleksiyamız</h2><span style="color:#89939e;font-size:13px">Mebel seçimi</span></div><div class="cats" id="cats"></div><div class="grid" id="grid"></div>
+<div class="note"><b>Qeyd:</b> Bu, HOMEZON-un ilkin nümayiş versiyasıdır. Mebellər və qiymətlər nümunədir. Səbət işləyir, lakin real kart ödənişi hələ qoşulmayıb. Real ödəniş üçün bank/ödəniş provayderinin təsdiqi və API məlumatları tələb olunur. Kart nömrəsi, CVV və PIN-i bu sayta yazmayın.</div></main>
+<footer><div class="foot"><div><div class="logo">HOME<span>ZON</span></div><p>Evinizə yaraşan mebellər HOMEZON-da.</p></div><div><b>Müştəri dəstəyi</b><p><small>Əlaqə: [telefon nömrəniz]<br>E-poçt: [e-poçt ünvanınız]</small></p></div><small>© 2026 HOMEZON. Bütün hüquqlar qorunur.</small></div></footer>
+<div class="drawerbg" id="drawer" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawerhead"><h2>Səbətim</h2><button class="close" onclick="closeCart()">Bağla ✕</button></div><div id="cartitems"></div><div class="total"><span>Cəmi</span><span id="total">0.00 AZN</span></div><button class="primary checkout" onclick="checkout()">Sifarişi rəsmiləşdir</button><p id="checkoutmsg" style="font-size:13px;color:#697586;line-height:1.5"></p></div></div>
+<script>
+const products=[
+{id:1,n:"Müasir künc divan",c:"Divanlar",p:850,old:990,e:"🛋️",t:"Populyar"},
+{id:2,n:"İkiqapılı geyim şkafı",c:"Şkaflar",p:200,old:249,e:"🚪",t:"Seçilən"},
+{id:3,n:"İki nəfərlik yataq",c:"Yataq otağı",p:520,old:599,e:"🛏️",t:""},
+{id:4,n:"Yemək masası və 4 stul",c:"Masa və stullar",p:390,old:450,e:"🪑",t:"Endirim"},
+{id:5,n:"TV altlığı",c:"Qonaq otağı",p:145,old:179,e:"🗄️",t:""},
+{id:6,n:"Komod",c:"Yataq otağı",p:125,old:155,e:"🗃️",t:""},
+{id:7,n:"Ofis kreslosu",c:"Kreslolar",p:179,old:219,e:"💺",t:""},
+{id:8,n:"Kitab rəfi",c:"Rəflər",p:99,old:129,e:"📚",t:"Yeni"}
+];
+let category="Hamısı",cart={};
+const cats=["Hamısı",...new Set(products.map(p=>p.c))];
+document.getElementById("cats").innerHTML=cats.map(c=>`<button class="cat ${c===category?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");
+function setCat(c){category=c;document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b.textContent===c));render()}
+function render(){let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(category==="Hamısı"||p.c===category)&&p.n.toLowerCase().includes(q));document.getElementById("grid").innerHTML=list.map(p=>`<article class="product"><div class="photo">${p.e}</div><div class="info">${p.t?`<span class="tag">${p.t}</span>`:""}<h3>${p.n}</h3><div><span class="price">${p.p.toFixed(2)} AZN</span><span class="old">${p.old} AZN</span></div><button class="add" onclick="add(${p.id})">＋ Səbətə əlavə et</button></div></article>`).join("")||"<p>Mebel tapılmadı.</p>"}
+function add(id){cart[id]=(cart[id]||0)+1;update();openCart()}
+function update(){let count=Object.values(cart).reduce((a,b)=>a+b,0),sum=0;document.getElementById("count").textContent=count;document.getElementById("cartitems").innerHTML=count?Object.entries(cart).map(([id,n])=>{let p=products.find(x=>x.id==id);sum+=p.p*n;return `<div class="cartline"><div><b>${p.n}</b><div style="color:#697586">${p.p.toFixed(2)} AZN</div></div><div class="qty"><button onclick="change(${id},-1)">−</button> ${n} <button onclick="change(${id},1)">＋</button></div></div>`}).join(""):'<div class="empty">Səbətiniz hələ boşdur.</div>';document.getElementById("total").textContent=sum.toFixed(2)+" AZN"}
+function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];update()}
+function openCart(){document.getElementById("drawer").style.display="block";document.getElementById("checkoutmsg").textContent=""}
+function closeCart(){document.getElementById("drawer").style.display="none"}
+function checkout(){if(!Object.keys(cart).length){document.getElementById("checkoutmsg").textContent="Əvvəlcə səbətə məhsul əlavə edin.";return}document.getElementById("checkoutmsg").textContent="Sifariş və real kart ödənişi hələ aktiv deyil. Ödəniş provayderi ilə müqavilə və təhlükəsiz inteqrasiya tamamlandıqdan sonra bu düymə bankın qorunan ödəniş səhifəsinə yönləndirəcək. Hazırda kart məlumatı daxil etməyin."}
+document.getElementById("search").addEventListener("input",render);render();update();
+</script>
+</body></html>
